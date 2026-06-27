@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+pyjwt
+pydantic
+pydantic-settings
+slowapi
+websockets
+httpx
+python-dotenv
+supabase
+pytest
+pytest-asyncio
