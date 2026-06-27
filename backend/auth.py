@@ -6,7 +6,7 @@ import jwt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
-from config import get_settings
+import config
 
 _bearer_scheme = HTTPBearer()
 
@@ -17,7 +17,7 @@ def _decode_token(token: str) -> dict:
     Raises an HTTPException (401) on any failure so callers can simply
     propagate the result.
     """
-    settings = get_settings()
+    settings = config.get_settings()
     try:
         payload: dict = jwt.decode(
             token,
